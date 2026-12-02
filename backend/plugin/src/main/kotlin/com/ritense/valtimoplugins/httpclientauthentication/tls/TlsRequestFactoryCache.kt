@@ -18,9 +18,11 @@
 package com.ritense.valtimoplugins.httpclientauthentication.tls
 
 import com.ritense.valtimo.contract.client.ValtimoHttpRestClientConfigurationProperties
+import org.apache.hc.client5.http.config.ConnectionConfig
 import org.apache.hc.client5.http.impl.classic.HttpClients
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder
 import org.apache.hc.client5.http.ssl.DefaultClientTlsStrategy
+import org.apache.hc.core5.util.Timeout
 import org.springframework.http.client.BufferingClientHttpRequestFactory
 import org.springframework.http.client.ClientHttpRequestFactory
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory
@@ -89,6 +91,9 @@ class TlsRequestFactoryCache(
             PoolingHttpClientConnectionManagerBuilder
                 .create()
                 .setTlsSocketStrategy(DefaultClientTlsStrategy(sslContext))
+                .setDefaultConnectionConfig(
+                    ConnectionConfig.custom().setConnectTimeout(Timeout.of(connectTimeout)).build(),
+                )
                 // One pool serves every client of the configuration, so Apache's default of 5 is too few
                 .setMaxConnPerRoute(MAX_CONNECTIONS_PER_ROUTE)
                 .setMaxConnTotal(MAX_CONNECTIONS)
@@ -104,7 +109,6 @@ class TlsRequestFactoryCache(
         // Same timeouts and buffering as Valtimo's ApacheRequestFactoryCustomizer
         val requestFactory =
             HttpComponentsClientHttpRequestFactory(httpClient).apply {
-                setConnectTimeout(connectTimeout)
                 setConnectionRequestTimeout(Duration.ofSeconds(restClientProperties.connectionRequestTimeout))
                 setReadTimeout(readTimeout)
             }

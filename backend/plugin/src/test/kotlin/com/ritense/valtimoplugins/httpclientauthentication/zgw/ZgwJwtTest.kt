@@ -16,15 +16,15 @@
 
 package com.ritense.valtimoplugins.httpclientauthentication.zgw
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.openzaak.plugin.token.ValtimoOpenZaakPluginTokenGeneratorService
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.context.SecurityContextHolder
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
 import java.util.Base64
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
@@ -56,7 +56,7 @@ internal class ZgwJwtTest {
         val claims = assertSameClaimsAsValtimo()
 
         assertEquals("jan.jansen", claims["user_id"].asText())
-        assertEquals(listOf("ROLE_USER", "ROLE_ADMIN"), claims["roles"].map { it.asText() })
+        assertEquals(listOf("ROLE_USER", "ROLE_ADMIN"), claims["roles"].values().map { it.asString() })
     }
 
     @Test
@@ -78,7 +78,7 @@ internal class ZgwJwtTest {
 
         // Made within the same few milliseconds, but possibly in another second
         assertEquals(expected["iat"].asLong().toDouble(), actual["iat"].asLong().toDouble(), 1.0)
-        assertEquals(expected.without<ObjectNode>("iat"), actual.deepCopy().without<ObjectNode>("iat"))
+        assertEquals(expected.without("iat"), actual.deepCopy().without("iat"))
         return actual
     }
 

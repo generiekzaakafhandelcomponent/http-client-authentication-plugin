@@ -211,7 +211,7 @@ internal class NewAuthenticationTypesTest {
                         init(
                             PemSslStoreBundle(
                                 null,
-                                PemSslStore.of(PemContent.of(TlsFixtures.CA_CERTIFICATE).certificates, null),
+                                PemSslStore.of(PemContent.of(TlsFixtures.CA_CERTIFICATE)!!.certificates, null),
                             ).trustStore,
                         )
                     }.trustManagers

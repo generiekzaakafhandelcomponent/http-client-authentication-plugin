@@ -41,7 +41,7 @@ object ReactorNettyClients {
             client =
                 client.headersWhen { headers ->
                     plugin.authenticationHeadersMono().map { values ->
-                        headers.apply { values.forEach { (name, value) -> set(name, value) } }
+                        headers.apply { values.forEach { name, value -> set(name, value) } }
                     }
                 }
         }
