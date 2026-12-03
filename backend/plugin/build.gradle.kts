@@ -110,6 +110,7 @@ dependencies {
     testImplementation("com.ritense.valtimo:openzaak-plugin-authentication")
     // Valtimo's request logging, kept away from the token endpoint
     testImplementation("com.ritense.valtimo:web")
+    testImplementation("org.springframework.boot:spring-boot-restclient")
 }
 
 configurations.testImplementation { extendsFrom(integrationTestCommon) }

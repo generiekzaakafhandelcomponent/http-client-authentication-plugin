@@ -17,8 +17,8 @@
 
 package com.ritense.valtimoplugins.httpclientauthentication.zgw
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimo.contract.utils.SecurityUtils
+import tools.jackson.databind.ObjectMapper
 import java.time.Instant
 import java.util.Base64
 import javax.crypto.Mac

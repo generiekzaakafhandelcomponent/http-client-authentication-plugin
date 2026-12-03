@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.httpclientauthentication.combination
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.plugin.domain.PluginConfiguration
 import com.ritense.plugin.exception.PluginEventInvocationException
 import com.ritense.plugin.repository.PluginDefinitionRepository
@@ -36,6 +34,8 @@ import org.springframework.transaction.annotation.Transactional
 import org.springframework.util.ClassUtils
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.body
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
 import java.util.UUID
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
