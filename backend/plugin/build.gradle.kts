@@ -35,15 +35,15 @@ val zgwModules =
 
 // The other auth plugins whose category interface this plugin implements, see CoveredInterfaces. Without their
 // dependencies: each brings its own plugin, and the application decides which it has
-val suwinetAuth = "com.ritense.valtimoplugins:suwinet-auth:1.1.3"
+val suwinetAuth = "com.ritense.valtimoplugins:suwinet-auth:2.0.0"
 val coveredPlugins =
     listOf(
-        "com.ritense.valtimoplugins:haal-centraal-authentication:0.15.1",
-        "com.ritense.valtimoplugins:haal-centraal-authentication-plugin:1.0.1",
+        "com.ritense.valtimoplugins:haal-centraal-authentication:1.0.0",
+        "com.ritense.valtimoplugins:haal-centraal-authentication-plugin:2.0.0",
         suwinetAuth,
-        "com.ritense.valtimoplugins:token-authentication:1.0.3",
-        "com.ritense.valtimoplugins:token-exchange-authentication:0.0.2",
-        "com.ritense.valtimoplugins:mTLS-SSLContext:2.0.6",
+        "com.ritense.valtimoplugins:token-authentication:2.0.0",
+        "com.ritense.valtimoplugins:token-exchange-authentication:1.0.0",
+        "com.ritense.valtimoplugins:mTLS-SSLContext:3.0.0",
     )
 
 // What the implementations of those interfaces use: SOAP (CXF) and reactor-netty
