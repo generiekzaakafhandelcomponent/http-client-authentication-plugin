@@ -80,7 +80,7 @@ object CxfAuthenticator {
             val headers = TreeMap<String, List<String>>(String.CASE_INSENSITIVE_ORDER)
             @Suppress("UNCHECKED_CAST")
             (message[Message.PROTOCOL_HEADERS] as? Map<String, List<String>>)?.let(headers::putAll)
-            headers.putAll(plugin.authenticationHeaders())
+            plugin.authenticationHeaders().forEach { name, values -> headers[name] = values }
             message[Message.PROTOCOL_HEADERS] = headers
         }
     }

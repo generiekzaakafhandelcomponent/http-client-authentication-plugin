@@ -222,7 +222,7 @@ class TlsMaterial(
         text: String,
         property: String,
     ): List<X509Certificate> {
-        val certificates = runCatching { PemContent.of(text.trim()).certificates }.getOrNull()
+        val certificates = runCatching { PemContent.of(text.trim())?.certificates }.getOrNull()
         require(!certificates.isNullOrEmpty()) { "Property '$property' does not contain a valid PEM certificate" }
         // The property isn't secret, so a key in it would be stored unencrypted
         require(!text.contains("PRIVATE KEY-----")) { "Property '$property' must not contain a private key" }
@@ -230,7 +230,7 @@ class TlsMaterial(
     }
 
     private fun readPrivateKey(text: String): PrivateKey {
-        val privateKey = runCatching { PemContent.of(text.trim()).privateKey }.getOrNull()
+        val privateKey = runCatching { PemContent.of(text.trim())?.privateKey }.getOrNull()
         return requireNotNull(
             privateKey,
         ) { "Property '$CLIENT_PRIVATE_KEY' does not contain a valid unencrypted PEM private key" }

@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.httpclientauthentication.plugin
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimo.contract.client.HostDockerInternalRestClientCustomizer
 import com.ritense.valtimo.contract.client.ValtimoHttpRestClientConfigurationProperties
 import com.ritense.valtimoplugins.httpclientauthentication.model.AuthenticationType
@@ -27,6 +26,9 @@ import com.ritense.valtimoplugins.httpclientauthentication.tokenexchange.TokenEx
 import com.ritense.valtimoplugins.httpclientauthentication.tokenexchange.TokenExchangeConfig
 import com.ritense.valtimoplugins.httpclientauthentication.tokenexchange.TokenExchangeTokenCache
 import com.ritense.valtimoplugins.httpclientauthentication.tokenexchange.TokenExchangeTokenResponse
+import org.apache.hc.client5.http.HttpRoute
+import org.apache.hc.client5.http.config.ConnectionConfig
+import org.apache.hc.core5.function.Resolver
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
@@ -62,6 +64,7 @@ import org.springframework.web.client.body
 import org.springframework.web.reactive.function.client.ClientResponse
 import org.springframework.web.reactive.function.client.WebClient
 import reactor.core.publisher.Mono
+import tools.jackson.databind.ObjectMapper
 import java.net.SocketTimeoutException
 import java.net.URI
 import java.net.http.HttpClient
@@ -250,7 +253,13 @@ internal class HttpClientAuthenticationPluginTest {
 
             val credentialHeaders =
                 setOf(HttpHeaders.AUTHORIZATION, HttpClientAuthenticationPluginBase.API_KEY_HEADER, "X-Gateway-Key")
-            assertEquals(headersOf(plugin).filterKeys { it in credentialHeaders }, headers.toMap(), "$type")
+            assertEquals(
+                headersOf(plugin).asMultiValueMap().filterKeys {
+                    it in credentialHeaders
+                },
+                headers.asMultiValueMap().toMap(),
+                "$type",
+            )
             assertEquals(type == AuthenticationType.NONE, headers.isEmpty(), "$type")
         }
     }
@@ -506,7 +515,18 @@ internal class HttpClientAuthenticationPluginTest {
                 requestFactory,
                 "requestFactory",
             ) as HttpComponentsClientHttpRequestFactory
-        assertEquals(Duration.ofSeconds(7).toMillis(), ReflectionTestUtils.getField(wrapped, "connectTimeout"))
+        // Spring 7 dropped the factory's connect timeout: it's on the pool's connection config
+        val connectionManager = ReflectionTestUtils.getField(wrapped.httpClient, "connManager")!!
+
+        @Suppress("UNCHECKED_CAST")
+        val connectionConfig =
+            (
+                ReflectionTestUtils.getField(
+                    connectionManager,
+                    "connectionConfigResolver",
+                ) as Resolver<HttpRoute?, ConnectionConfig>
+            ).resolve(null)
+        assertEquals(Duration.ofSeconds(7).toMillis(), connectionConfig.connectTimeout.toMilliseconds())
         assertEquals(
             Duration.ofSeconds(8).toMillis(),
             ReflectionTestUtils.getField(wrapped, "connectionRequestTimeout"),
@@ -1125,7 +1145,7 @@ internal class HttpClientAuthenticationPluginTest {
             .getInstance(TrustManagerFactory.getDefaultAlgorithm())
             .apply {
                 init(
-                    PemSslStoreBundle(null, PemSslStore.of(PemContent.of(certificate).certificates, null)).trustStore,
+                    PemSslStoreBundle(null, PemSslStore.of(PemContent.of(certificate)!!.certificates, null)).trustStore,
                 )
             }.trustManagers
             .filterIsInstance<X509ExtendedTrustManager>()

@@ -48,9 +48,9 @@ object TlsFixtures {
         write(type, directory, "client") {
             setKeyEntry(
                 "client",
-                PemContent.of(CLIENT_PRIVATE_KEY).privateKey,
+                PemContent.of(CLIENT_PRIVATE_KEY)!!.privateKey,
                 KEYSTORE_SECRET.toCharArray(),
-                PemContent.of(CLIENT_CERTIFICATE).certificates.toTypedArray(),
+                PemContent.of(CLIENT_CERTIFICATE)!!.certificates.toTypedArray(),
             )
         }
 
@@ -61,7 +61,7 @@ object TlsFixtures {
         certificate: String = CA_CERTIFICATE,
     ): Path =
         write(type, directory, "trust") {
-            setCertificateEntry("ca", PemContent.of(certificate).certificates.first())
+            setCertificateEntry("ca", PemContent.of(certificate)!!.certificates.first())
         }
 
     private fun write(

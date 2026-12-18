@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.httpclientauthentication.plugin
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.authorization.AuthorizationContext.Companion.runWithoutAuthorization
 import com.ritense.documentenapi.DocumentenApiPlugin
 import com.ritense.notificatiesapi.NotificatiesApiPlugin
@@ -43,6 +41,8 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.client.ResourceAccessException
 import org.springframework.web.client.RestClient
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
 import java.net.URI
 import java.nio.file.Path
 import java.util.UUID
